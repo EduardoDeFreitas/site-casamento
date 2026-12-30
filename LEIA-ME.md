@@ -8,20 +8,34 @@ Abra `config.js` no Bloco de Notas e complete entre as aspas: nomes, horário, l
 
 Prefira uma **chave Pix aleatória** (o app do banco cria uma). O site é público, e a chave fica visível para quem abrir. Antes de mandar o convite, leia o QR Code com o app do banco e confira se aparece o nome certo.
 
-## 2. Ligar a lista de confirmações
+## 2. Ligar a lista e a caixinha dos noivos
 
-As respostas caem numa planilha Google que só vocês veem.
+As respostas caem numa planilha Google que só vocês veem. Use a conta Google que vai receber os avisos: os e-mails para os convidados também saem dela.
 
 1. Crie uma planilha em <https://sheets.new>.
 2. Abra **Extensões > Apps Script**, apague o que estiver lá e cole o conteúdo de `planilha/Codigo.gs`. Salve.
-3. Clique em **Implantar > Nova implantação** e escolha o tipo **App da Web**.
-4. Em "Executar como", deixe **Eu**. Em "Quem pode acessar", escolha **Qualquer pessoa**.
-5. Clique em **Implantar**, autorize e copie o endereço que termina em `/exec`.
-6. Cole o endereço em `planilha: ""`, no `config.js`.
+3. Escolha a função **ligar** na barra de cima, clique em **Executar** e autorize. Chega um e-mail com o link secreto da caixinha.
+4. Clique em **Implantar > Nova implantação** e escolha o tipo **App da Web**. Em "Executar como", deixe **Eu**. Em "Quem pode acessar", escolha **Qualquer pessoa**.
+5. Clique em **Implantar** e copie o endereço que termina em `/exec`.
+6. Cole o endereço em `planilha: ""`, no `config.js`, e envie para o GitHub.
 
-"Qualquer pessoa" só permite enviar respostas. Ninguém consegue ler a planilha por esse endereço.
+"Qualquer pessoa" só permite enviar respostas. A lista só abre com o link secreto da caixinha.
 
-Para testar, confirme sua própria presença no site e veja se a linha aparece na aba "Presenças".
+Na aba **Ajustes** da planilha dá para escrever os nomes do casal (aparecem nos e-mails) e outros e-mails que também recebem os avisos.
+
+### O que acontece sozinho
+
+| Quando | O que sai |
+| --- | --- |
+| A pessoa confirma no site | E-mail para os noivos com os dados dela, e e-mail de confirmação para ela |
+| 19/08/2027, faltando 100 dias | E-mail pedindo a 2ª confirmação |
+| 27/10/2027, faltando 1 mês | E-mail pedindo a 3ª confirmação |
+
+O Google permite 100 e-mails por dia em conta comum. Com muitos convidados, os pedidos se dividem em alguns dias.
+
+SMS automático é um serviço pago e não está ligado. Na caixinha, cada convidado tem botões de WhatsApp e SMS que já abrem com a mensagem escrita.
+
+Se o link da caixinha cair em mãos erradas, rode a função **trocarLink**. Se mudar o código depois, use **Implantar > Gerenciar implantações > Editar > Nova versão**, para manter o mesmo endereço.
 
 ## 3. Colocar no ar
 

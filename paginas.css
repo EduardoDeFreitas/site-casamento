@@ -1,0 +1,34 @@
+/* Base das páginas noivos.html e confirmar.html: as mesmas cores e letras do convite. */
+:root{--mata:#0f3b33;--noite:#0a2a25;--pessego:#f9d3bd;--coral:#ee6a49;--papel:#fffaf6;--ink:#12332c;--titulo:"Bodoni Moda","Bodoni 72",Didot,"Times New Roman",serif;--mao:"Gochi Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--ink);color-scheme:light;font:17px/1.55 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;font-variation-settings:"opsz" 18}
+h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.015em}
+p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+[hidden]{display:none!important}
+.miolo{width:min(1200px,100% - 36px);margin:auto}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border:0;border-radius:3px;background:var(--mata);color:#fff;font-weight:500;text-decoration:none;transition:background .2s}
+.botao:hover{background:var(--noite)}
+.botao.fio{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.botao.fio:hover{background:rgba(15,59,51,.08)}
+.botao[disabled]{opacity:.6;cursor:progress}
+form{display:grid;gap:20px}
+label,legend{font-weight:500;display:block;padding:0}
+input:not([type=radio]),select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1.5px solid #8ba49b;border-radius:3px;background:#fff;font-weight:400}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--mata);outline:3px solid rgba(238,106,73,.45);outline-offset:0}
+.aviso{padding:15px 18px;background:#fde4d8;border-radius:3px}
+.nota{font-size:15px;color:#3c5a52}
+.topo{position:relative;background:var(--coral);color:var(--noite)}
+.topo .rasgo{position:absolute;left:0;top:calc(100% - 2px);width:100%;height:clamp(18px,2.6vw,34px);fill:var(--coral)}
+.desenho{display:block;width:100%;height:auto;overflow:visible}
+.desenho text{font-family:var(--mao);text-anchor:middle;fill:var(--noite)}
+.t{fill:none;stroke:var(--noite);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.mexe{animation:mexe 1.1s steps(2,jump-none) infinite alternate;transform-origin:50% 90%}
+@keyframes mexe{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

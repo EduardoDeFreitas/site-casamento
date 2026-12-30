@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caixinha dos noivos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Gochi+Hand&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="paginas.css">
+<style>
+.topo{padding:clamp(28px,4vw,52px) 0 clamp(20px,3vw,36px)}
+.topo .miolo{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,24vw,270px);gap:20px clamp(16px,4vw,60px);align-items:start}
+.topo .miolo>div{align-self:end}
+.topo svg.desenho{grid-area:1/2/3/3;align-self:center}
+.topo h1{font:400 clamp(27px,3.6vw,40px)/1 var(--mao)}
+#total{font:400 clamp(52px,9.4vw,116px)/.92 var(--mao);margin:14px 0 0;text-wrap:balance}
+#resumo{font-size:clamp(17px,1.7vw,20px);line-height:1.45;max-width:46ch}
+main{padding:clamp(60px,7vw,92px) 0 80px}
+#entrar{max-width:520px;margin:0 auto;display:grid;gap:20px}
+#tudo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(36px,5vw,76px);align-items:start}
+#avisos{margin-top:22px}
+#avisos li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:15px 0;border-top:1.5px solid #e6d5ca}
+#avisos svg{width:30px;height:30px;margin-top:1px;overflow:visible}
+#avisos b{font-weight:600}
+#avisos time{display:block;font-size:15px;color:#3c5a52}
+#avisos .novo{background:#fde4d8;margin:0 -14px;padding-inline:14px}
+#avisos .novo time::after{content:" · novo";font-weight:600;color:#9f1f17}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.filtros button{min-height:44px;padding:8px 16px;border:1.5px solid #8ba49b;border-radius:3px;background:none}
+.filtros button[aria-pressed=true]{background:var(--mata);border-color:var(--mata);color:#fff}
+.gente{margin-top:20px}
+.gente li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:20px 0;border-top:1.5px solid #e6d5ca}
+.gente h3{font:600 19px/1.3 Jost,sans-serif;overflow-wrap:anywhere}
+.gente p{overflow-wrap:anywhere}
+.gente .recado{font-family:var(--titulo);font-style:italic;font-size:18px;line-height:1.35;margin-top:6px}
+.vezes{display:flex;gap:14px;text-align:center;font-size:14px;line-height:1.2;color:#3c5a52}
+.vezes svg{display:block;width:30px;height:28px;margin:0 auto 4px}
+.vezes path{fill:none;stroke:#8ba49b;stroke-width:3;stroke-dasharray:5 5;stroke-linejoin:round}
+.vezes .foi path{fill:var(--coral);stroke:var(--noite);stroke-dasharray:none}
+.acoes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acoes a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:3px;box-shadow:inset 0 0 0 1.5px #8ba49b;text-decoration:none;font-weight:500}
+.acoes a:hover{background:rgba(15,59,51,.08)}
+.acoes .pede{background:var(--coral);box-shadow:none;color:var(--noite)}
+.acoes .pede:hover{background:#f58264}
+.fora{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vazio{padding:26px 0;border-top:1.5px solid #e6d5ca}
+.pe{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:34px;padding-top:22px;border-top:1.5px solid #e6d5ca}
+.pe button{min-height:44px;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){#tudo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.topo .miolo{grid-template-columns:minmax(0,1fr) 112px}#resumo{grid-column:1/-1}.topo svg.desenho{grid-area:1/2}.gente li{grid-template-columns:minmax(0,1fr)}.vezes{margin-top:6px}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="miolo">
+    <div><h1>Caixinha dos noivos</h1><p id="total">Abrindo...</p></div>
+    <svg class="desenho mexe" viewBox="0 0 300 290" aria-hidden="true">
+      <path class="t" d="M52 276c62-7 138 4 204-2"/>
+      <path d="M138 176l-3 98h32l-3-98Z" fill="#b97a50" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+      <g id="carta"><path d="M66 88l-10-62 122-18 11 64Z" fill="#fffaf6" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/><path class="t" d="M57 27l70 34 50-52" stroke-width="3.6"/><path transform="translate(124 50) rotate(-8) scale(1.25)" d="M0 12C-15 1-15-10-7-12-2-13 0-8 1-5 3-10 7-13 12-10 18-5 10 5 0 12Z" fill="#ee3f3f" stroke="#0a2a25" stroke-width="2.4" stroke-linejoin="round"/></g>
+      <path d="M92 74h122c32 1 48 24 48 54v52c-55 4-112 4-166 0Z" fill="#1d5a4d" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M36 182c-2-22-2-40 0-60 3-32 24-48 50-48 27 0 47 18 48 48 1 20 1 40 0 60-33 3-66 3-98 0Z" fill="#ffe1d3" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+      <path transform="translate(85 128) scale(2)" d="M0 12C-15 1-15-10-7-12-2-13 0-8 1-5 3-10 7-13 12-10 18-5 10 5 0 12Z" fill="#ee6a49" stroke="#0a2a25" stroke-width="2.1" stroke-linejoin="round"/>
+      <path class="t" d="M70 162c10 3 20 3 30 0" stroke-width="3.6"/>
+      <path id="bandeira" d="M214 132V62h34l-9 13 9 13h-34" fill="#f5cf78" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="214" cy="133" r="6" fill="#0a2a25"/>
+      <path class="t" d="M276 50l12-10M282 72h15M262 34l4-14" stroke-width="3.6"/>
+    </svg>
+    <p id="resumo"></p>
+  </div>
+  <svg class="rasgo" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20L1200 12L1176 17L1164 24L1146 17L1125 24L1108 23L1088 25L1076 18L1055 23L1045 23L1029 27L1007 14L990 27L970 22L952 27L928 18L914 25L899 14L886 19L872 27L854 24L831 13L818 21L800 19L788 27L778 18L764 23L740 20L728 18L715 18L699 17L682 22L669 27L653 26L633 22L616 20L596 27L581 23L568 21L553 17L538 25L515 14L493 13L477 14L467 28L454 22L443 19L425 14L401 26L378 26L354 24L341 12L328 13L319 22L306 24L289 23L276 26L264 18L240 14L224 12L200 22L176 12L153 15L128 21L108 16L96 15L78 13L56 23L36 20L27 14L3 14L0 18Z"/></svg>
+</header>
+<main class="miolo">
+  <section id="entrar" hidden>
+    <h2 id="eTitulo">Só para os noivos</h2>
+    <p id="eTexto">Abra pelo link que chegou no e-mail de vocês, ou cole o link aqui. Este aparelho guarda a entrada para as próximas vezes.</p>
+    <form id="fEntrar"><div><label for="eLink">Link da caixinha</label><input id="eLink" autocomplete="off" spellcheck="false" required></div><button class="botao">Abrir a caixinha</button></form>
+    <div id="eAviso" role="alert"></div>
+  </section>
+  <div id="tudo" hidden>
+    <section aria-labelledby="h1a"><h2 id="h1a">Chegou agora</h2><ol id="avisos"></ol><button class="botao fio" id="maisAvisos" hidden>Ver todos os avisos</button></section>
+    <section aria-labelledby="h1b"><h2 id="h1b">Convidados</h2>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar convidados"></div>
+      <label for="busca">Procurar por nome</label><input id="busca" type="search" autocomplete="off">
+      <ul class="gente" id="gente"></ul>
+      <div class="pe"><a id="planilha" target="_blank" rel="noopener">Abrir a planilha</a><button id="sair">Sair deste aparelho</button><span class="nota" id="hora" role="status"></span></div>
+    </section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const C = window.CASAMENTO, $ = i => document.getElementById(i), CH = 'casamento-chave', VI = 'casamento-visto';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { return null } };
+const CORACAO = '<svg viewBox="0 0 40 37" aria-hidden="true"><path d="M20 34C2 21 0 9 8 4c6-3 10 1 12 6 3-6 8-9 13-5 7 6 2 18-13 29Z"/></svg>';
+const traco = (d, cor) => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${d}" fill="${cor}" stroke="#0a2a25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICONE = {
+  vai: traco('M20 35C2 22 0 10 8 5c6-3 10 1 12 6 3-6 8-9 13-5 7 6 2 18-13 29Z', '#ee6a49'), nao: traco('M4 8h32v24H4ZM4 9l16 13L36 9', '#fffaf6'),
+  presente: traco('M5 14h30v7H5ZM8 21h24v14H8ZM20 14v21M20 14C8 14 8 3 14 4c4 1 6 6 6 10 0-4 2-9 6-10 6-1 6 10-6 10', '#f5cf78'), pedido: traco('M8 30c4-4 3-9 4-14 1-6 4-9 8-9s7 3 8 9c1 5 0 10 4 14ZM17 31c0 5 6 5 6 0M20 7V4', '#f5cf78')
+};
+ICONE.confirmou = ICONE.vai;
+const nfd = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const p = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const diaMes = iso => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', {day:'numeric', month:'long', year:'numeric'});
+const quando = ms => {
+  const d = new Date(ms), min = Math.floor((Date.now() - ms) / 6e4), h = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  return min < 1 ? 'agora mesmo' : min < 60 ? `há ${min} min` : d.toDateString() === new Date().toDateString() ? `hoje às ${h}` : `${d.toLocaleDateString('pt-BR')} às ${h}`;
+};
+const numero = t => { const n = t.replace(/\D/g, ''); return /^\s*\+/.test(t) || n.length > 11 ? n : '55' + n };
+
+const POUCOS = matchMedia("(max-width:820px)").matches ? 4 : 8;
+let R = null, filtro = 'vai', todosAvisos = false, visto = Number(guarda(VI)) || 0, timer;
+let chave = location.hash.slice(1).replace(/\W/g, '');
+if (chave) { guarda(CH, chave); history.replaceState(null, '', location.pathname + location.search) } else chave = guarda(CH) || '';
+
+const falta = g => R.etapa > 1 && g.vai === 'Sim' && !g.confirmou[R.etapa - 1];
+const FILTROS = {vai: ['Vão', g => g.vai === 'Sim'], falta: ['Falta confirmar de novo', falta], nao: ['Não vão', g => g.vai !== 'Sim'], todos: ['Todos', () => true]};
+
+function porta(titulo, texto, aviso, form = true) {
+  $('total').textContent = titulo; $('resumo').textContent = ''; $('entrar').hidden = false; $('tudo').hidden = true; $('avisos').innerHTML = $('gente').innerHTML = '';
+  $('eTitulo').hidden = $('fEntrar').hidden = !form; if (texto) $('eTexto').textContent = texto; $('eAviso').innerHTML = aviso ? `<p class="aviso">${aviso}</p>` : '';
+}
+function desenha() {
+  const vao = R.convidados.filter(g => g.vai === 'Sim'), acomp = vao.reduce((s, g) => s + g.acompanhantes, 0), nao = R.convidados.length - vao.length, faltam = vao.filter(falta).length;
+  $('total').textContent = vao.length ? p(vao.length + acomp, 'pessoa vai', 'pessoas vão') : 'Ninguém confirmou ainda';
+  const prox = [2, 3].find(e => R.marcos[e] > R.hoje);
+  $('resumo').textContent = [
+    vao.length && `${p(vao.length, 'convidado confirmou', 'convidados confirmaram')}${acomp ? `, com ${p(acomp, 'acompanhante', 'acompanhantes')}` : ''}.`,
+    nao && `${p(nao, 'avisou que não vai', 'avisaram que não vão')}.`,
+    faltam && `${p(faltam, 'ainda precisa', 'ainda precisam')} confirmar pela ${R.etapa}ª vez.`,
+    prox && `O ${prox === 2 ? 'segundo' : 'terceiro'} pedido de confirmação sai em ${diaMes(R.marcos[prox])}.`
+  ].filter(Boolean).join(' ');
+  const novos = R.avisos.filter(a => a.quando > visto).length;
+  document.title = (novos ? `(${novos}) ` : '') + 'Caixinha dos noivos';
+  $('carta').style.display = R.avisos.length ? '' : 'none';
+  $('avisos').innerHTML = R.avisos.slice(0, todosAvisos ? 300 : POUCOS).map(a => `<li class="${a.quando > visto ? 'novo' : ''}">${ICONE[a.tipo] || ICONE.vai}<div><p>${a.nome ? `<b>${esc(a.nome)}</b> ` : ''}${esc(a.texto)}</p><time datetime="${new Date(a.quando).toISOString()}">${quando(a.quando)}</time></div></li>`).join('') || '<li class="vazio" style="display:block">Quando alguém responder ao convite ou der um presente, aparece aqui.</li>';
+  $('maisAvisos').hidden = todosAvisos || R.avisos.length <= POUCOS;
+  if (filtro === 'falta' && !faltam) filtro = 'vai';
+  $('filtros').innerHTML = Object.entries(FILTROS).filter(([k]) => k !== 'falta' || faltam).map(([k, [n, f]]) => `<button data-f="${k}" aria-pressed="${k === filtro}">${n} (${R.convidados.filter(f).length})</button>`).join('');
+  $('planilha').href = /^https:\/\/docs\.google\.com\//.test(R.planilha) ? R.planilha : '#';
+  $('hora').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  gente();
+}
+function gente() {
+  const q = nfd($('busca').value.trim());
+  const l = R.convidados.filter(FILTROS[filtro][1]).filter(g => nfd(g.nome + ' ' + g.nomes).includes(q)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  $('gente').innerHTML = l.map(g => {
+    const pede = falta(g), n = numero(g.telefone), nome = g.nome.split(/\s+/)[0], link = new URL('confirmar.html#' + g.codigo, location.href).href;
+    const msg = encodeURIComponent(pede ? `Oi, ${nome}! ${R.faltam === 1 ? 'Falta 1 dia' : `Faltam ${R.faltam} dias`} para o nosso casamento. Confirma pra gente que você vem? ${link}` : `Oi, ${nome}!`);
+    const vezes = ['no site', '100 dias', '1 mês'].map((t, i) => `<span class="${g.confirmou[i] ? 'foi' : ''}">${CORACAO}${t}<span class="fora">${g.confirmou[i] ? ': confirmou' : ': ainda não'}</span></span>`).join('');
+    return `<li><div><h3>${esc(g.nome)}${g.acompanhantes ? ` + ${g.acompanhantes}` : ''}</h3>${g.nomes ? `<p>Com ${esc(g.nomes)}</p>` : ''}<p><a href="tel:+${n}">${esc(g.telefone)}</a></p><p><a href="mailto:${esc(encodeURIComponent(g.email).replace('%40', '@'))}">${esc(g.email)}</a></p>${g.recado ? `<p class="recado">“${esc(g.recado)}”</p>` : ''}</div>
+      ${g.vai === 'Sim' ? `<div class="vezes">${vezes}</div>` : '<p>Não vai</p>'}
+      <div class="acoes"><a class="${pede ? 'pede' : ''}" href="https://wa.me/${n}?text=${msg}" target="_blank" rel="noopener">${pede ? 'Pedir no WhatsApp' : 'WhatsApp'}</a><a href="sms:+${n}?&body=${msg}">${pede ? 'Pedir por SMS' : 'SMS'}</a></div></li>`;
+  }).join('') || `<li class="vazio" style="display:block">${q ? 'Ninguém com esse nome nesta lista.' : 'Ninguém nesta lista por enquanto.'}</li>`;
+}
+async function busca() {
+  clearTimeout(timer);
+  if (!/^https?:\/\//.test(C.planilha)) return porta('Quase pronta', 'A caixinha ainda não está ligada à planilha dos noivos.', '', false);
+  if (!chave) return porta('Está trancada');
+  try {
+    const r = await (await fetch(C.planilha, {method:'POST', body:JSON.stringify({tipo:'caixinha', chave})})).json();
+    if (!r.ok && r.motivo === 'chave') { chave = ''; guarda(CH, null); R = null; return porta('Está trancada', '', 'Este link não abre a caixinha. Use o mais recente que chegou no e-mail.') }
+    if (!r.ok) throw 0;
+    R = r; $('entrar').hidden = true; $('tudo').hidden = false; desenha();
+    if (r.avisos[0] && document.visibilityState === 'visible') guarda(VI, r.avisos[0].quando);
+  } catch {
+    if (R) $('hora').textContent = 'Sem conexão agora. Mostrando a última lista.';
+    else porta('Não abriu', '', 'Não conseguimos falar com a planilha. Confira a internet e recarregue a página.', false);
+  }
+  timer = setTimeout(() => document.visibilityState === 'visible' ? busca() : timer = 0, 45000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !timer) busca() });
+$('fEntrar').onsubmit = e => { e.preventDefault(); chave = $('eLink').value.trim().split('#').pop().replace(/\W/g, ''); if (!chave) return $('eLink').focus(); guarda(CH, chave); $('eLink').value = ''; busca() };
+$('filtros').onclick = e => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; document.querySelectorAll('#filtros button').forEach(x => x.setAttribute('aria-pressed', x === b)); gente() };
+$('busca').oninput = gente;
+$('maisAvisos').onclick = () => { todosAvisos = true; desenha() };
+$('sair').onclick = () => { clearTimeout(timer); guarda(CH, null); chave = ''; R = null; porta('Está trancada') };
+busca();
+}
+</script>
+</body>
+</html>

@@ -432,7 +432,7 @@ h1,h2,h3,.carta{font-variation-settings:"opsz" 18}
         <div class="mel" aria-hidden="true"><label for="rSite">Deixe em branco</label><input id="rSite" name="site" tabindex="-1" autocomplete="off"></div>
         <button class="botao largo" id="rEnviar">Enviar confirmação</button>
         <div id="rAviso" role="status"></div>
-        <p class="nota">Seu telefone e e-mail vão só para os noivos, para organizar a festa.</p>
+        <p class="nota">Seu telefone e e-mail vão só para os noivos. Vamos pedir para você confirmar mais duas vezes: faltando 100 dias e faltando 1 mês.</p>
       </form>
       <div id="rPronto" hidden tabindex="-1"><h2 id="rTitulo"></h2><p class="lead" id="rTexto"></p><button class="botao fio" id="rOutra" style="margin-top:26px;color:var(--ink)">Enviar outra resposta</button></div>
     </div>
@@ -608,7 +608,7 @@ function marca(campo, msg) {
   const ajusta = () => { const nao = $('rNao').checked; $('gAcomp').hidden = nao; $('gNomes').hidden = nao || $('rAcomp').value === '0' };
   const pronto = d => {
     $('rTitulo').textContent = d.vai === 'Sim' ? `Presença confirmada, ${d.nome}!` : `Vamos sentir sua falta, ${d.nome}`;
-    $('rTexto').textContent = d.vai === 'Sim' ? `Sua cadeira está guardada. Até ${curta}!` : 'Obrigado por avisar. Se os planos mudarem, é só responder de novo.';
+    $('rTexto').textContent = d.vai === 'Sim' ? `Sua cadeira está guardada. Faltando 100 dias e faltando 1 mês, você recebe um e-mail para confirmar de novo. Até ${curta}!` : 'Obrigado por avisar. Se os planos mudarem, é só responder de novo.';
     f.hidden = true; $('rPronto').hidden = false;
   };
   $('rTel').oninput = e => {
