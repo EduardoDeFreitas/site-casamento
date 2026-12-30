@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <!-- Foto que aparece quando o link é enviado no WhatsApp. Precisa ser o endereço completo: se o site mudar de lugar, troque aqui. -->
 <meta property="og:image" content="https://eduardodefreitas.github.io/site-casamento/fotos/gargalhada.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Gochi+Hand&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
 :root{--mata:#0f3b33;--noite:#0a2a25;--pessego:#f9d3bd;--coral:#ee6a49;--papel:#fffaf6;--ink:#12332c;--titulo:"Bodoni Moda","Bodoni 72",Didot,"Times New Roman",serif}
@@ -111,13 +111,25 @@ dt{font-weight:500}dd{margin:0}
 .dias .hoje svg{position:absolute;inset:-14%;width:128%;height:128%;color:var(--coral)}
 @media(max-width:760px){.duas{grid-template-columns:minmax(0,1fr)}}
 
-/* contagem */
-#contagem{background:var(--coral);color:var(--noite)}
-.relogio{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr));gap:clamp(10px,2.5vw,36px);align-items:end;margin-top:clamp(16px,3vw,36px)}
-.relogio b{display:block;font:400 clamp(56px,8.6vw,112px)/.95 var(--titulo);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.04em}
-.relogio div:first-child b{font-size:clamp(130px,19vw,250px);line-height:.8;font-variant-numeric:lining-nums proportional-nums}
-.relogio span{display:block;margin-top:12px;font-size:19px;font-weight:500}
-@media(max-width:760px){.relogio{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.relogio div:first-child{grid-column:1/-1}.relogio div:first-child b{font-size:46vw}.relogio b{font-size:19vw}}
+/* contagem desenhada à mão */
+#contagem{background:var(--coral);color:var(--noite);--mao:"Gochi Hand","Comic Sans MS",cursive}
+#contagem .miolo{max-width:1080px}
+#faltam{font:400 clamp(52px,7.4vw,88px)/1 var(--mao);text-align:center;letter-spacing:0}
+.risco{display:block;width:clamp(170px,24vw,270px);margin:2px auto 0}
+.relogio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(10px,3vw,44px);align-items:center;margin-top:10px}
+.relogio svg{display:block;width:100%;height:auto;overflow:visible}
+.relogio text{font-family:var(--mao);text-anchor:middle;fill:var(--noite)}
+.t{fill:none;stroke:var(--noite);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.trio{text-align:center}
+.trio>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,22px)}
+.trio span{display:block;font:400 clamp(23px,2.6vw,31px)/1 var(--mao);margin-top:4px}
+.trio p{font:400 clamp(29px,3.5vw,42px)/1.08 var(--mao);margin-top:clamp(24px,3vw,40px)}
+/* dois quadros por vez, como animação feita à mão */
+.mexe{animation:mexe 1.1s steps(2,jump-none) infinite alternate;transform-origin:50% 90%}
+.trio .mexe{animation-duration:.9s}.trio div>div:nth-child(2) .mexe{animation-delay:-.4s}.trio div>div:nth-child(3) .mexe{animation-delay:-.7s}
+@keyframes mexe{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.relogio:has(#trio[hidden]){grid-template-columns:minmax(0,460px);justify-content:center}
+@media(max-width:760px){.relogio{grid-template-columns:minmax(0,1fr)}.relogio>svg{max-width:370px;margin:auto}}
 
 /* álbum */
 #album{background:var(--papel)}
@@ -247,9 +259,9 @@ body:has(dialog[open]){overflow:hidden}
 .rumo svg{width:28px;height:28px}
 #conta{font-variant-numeric:tabular-nums;min-width:5em;text-align:center}
 /* Bodoni tem traços muito finos: aqui eles ganham corpo. Fica no fim porque "font" zera este ajuste. */
-h1,h2,h3,.carta,.relogio b{font-variation-settings:"opsz" 18}
+h1,h2,h3,.carta{font-variation-settings:"opsz" 18}
 .capa .quando,nav b,.item strong,.molduras span{font-variation-settings:"opsz" 8}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -307,8 +319,76 @@ h1,h2,h3,.carta,.relogio b{font-variation-settings:"opsz" 18}
 <section id="contagem" data-rasgo="#ee6a49">
   <div class="miolo">
     <h2 id="faltam">Faltam só</h2>
+    <svg class="risco" viewBox="0 0 270 20" aria-hidden="true"><path class="t" d="M5 12C48 3 92 5 132 9s88 6 132-3M58 17c42-5 96-4 142-1"/></svg>
     <div class="relogio" role="timer" aria-live="off">
-      <div><b id="tD">0</b><span id="uD">dias</span></div><div><b id="tH">0</b><span>horas</span></div><div><b id="tM">0</b><span>minutos</span></div><div><b id="tS">0</b><span>segundos</span></div>
+      <svg class="mexe" viewBox="20 0 520 640">
+        <path transform="translate(62 232) rotate(-18) scale(1.5)" d="M0 12C-15 1-15-10-7-12-2-13 0-8 1-5 3-10 7-13 12-10 18-5 10 5 0 12Z" fill="#ffe4d8" stroke="#0a2a25" stroke-width="2" stroke-linejoin="round"/><path transform="translate(508 262) rotate(16) scale(1.8)" d="M0 12C-15 1-15-10-7-12-2-13 0-8 1-5 3-10 7-13 12-10 18-5 10 5 0 12Z" fill="#ffe4d8" stroke="#0a2a25" stroke-width="1.6666666666666665" stroke-linejoin="round"/><path transform="translate(96 372) rotate(14) scale(1)" d="M0 12C-15 1-15-10-7-12-2-13 0-8 1-5 3-10 7-13 12-10 18-5 10 5 0 12Z" fill="#f9d3bd" stroke="#0a2a25" stroke-width="3" stroke-linejoin="round"/><path transform="translate(486 398) rotate(-12) scale(1.1)" d="M0 12C-15 1-15-10-7-12-2-13 0-8 1-5 3-10 7-13 12-10 18-5 10 5 0 12Z" fill="#f9d3bd" stroke="#0a2a25" stroke-width="2.727272727272727" stroke-linejoin="round"/>
+        <!-- balão de coração -->
+        <path d="M284 344C196 282 94 214 96 122 99 50 168 20 224 44c32 13 50 36 62 62 12-30 36-55 70-66 58-17 118 20 116 88-3 86-98 152-188 216Z" fill="#ffe1d3"/>
+        <path class="t" d="M280 338C190 276 88 208 92 118 95 48 165 16 220 40c32 13 50 38 61 64 12-30 36-57 71-66 58-15 118 21 116 88-3 84-97 148-188 212Z"/>
+        <path class="t" d="M126 116c1-27 16-43 38-49M280 338l-10 15 21 1Z" stroke-width="4"/>
+        <path class="t" d="M280 354c-15 27 21 45 3 72-9 16-3 30-2 44" stroke-width="3"/>
+        <text id="tD" x="280" y="196" font-size="142">0</text><text id="uD" x="280" y="250" font-size="50">dias</text>
+        <!-- chão -->
+        <path class="t" d="M98 622c62-7 118 3 182-1s128-5 190 2M146 635c30-3 62-2 88 0" stroke-width="4"/>
+        <!-- noiva: véu e cabelo atrás -->
+        <path d="M388 388c46 28 66 110 66 204-22 8-46 2-62-10Z" fill="#fff" opacity=".85"/><path class="t" d="M390 388c46 28 65 110 64 204-20 7-40 3-56-6" stroke-width="3.4"/>
+        <path d="M320 432c-6-42 20-60 45-60 30 0 48 20 45 60-1 20 15 32 9 57-4 17 7 28 0 43-13 7-21-3-25-12h-62c-5 12-16 18-25 10-8-14 4-26 0-41-4-21 14-36 13-57Z" fill="#7b4b2e" stroke="#0a2a25" stroke-width="4"/>
+        <!-- vestido -->
+        <path d="M334 512c-15 36-32 66-37 95 34 11 102 11 136 0-6-28-23-59-39-95Z" fill="#fffaf6" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M353 466v18h22v-18Z" fill="#f7cfb2"/><path d="M338 479c13 9 39 9 52 0l5 35h-61Z" fill="#fffaf6" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+        <path class="t" d="M330 562c-5 14-10 24-13 34M364 540c1 20 1 40-1 60M400 560c5 14 9 25 12 35" stroke-width="2.6" opacity=".5"/>
+        <!-- noivo: corpo -->
+        <path d="M166 586l-3 28c10 5 22 5 32 1l3-28M205 587l3 28c10 4 22 4 31-1l-2-28" fill="#0f3b33" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M168 476c-18 9-23 35-21 64l3 50c32 7 68 7 99 0l2-47c2-32-2-57-18-67Z" fill="#1d5a4d" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M183 474l18 44 17-44Z" fill="#fffaf6" stroke="#0a2a25" stroke-width="3.6" stroke-linejoin="round"/><path d="M200 486l-16-9v18ZM200 486l16-9v18Z" fill="#ee6a49" stroke="#0a2a25" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="202" cy="536" r="3.4" fill="#f9d3bd"/><circle cx="202" cy="556" r="3.4" fill="#f9d3bd"/><g transform="translate(231 508)"><path d="M0-6C6-9 9-1.2000000000000002 4.800000000000001 1.7999999999999998 6.6000000000000005 8.399999999999999-0.6000000000000001 9-1.2000000000000002 4.800000000000001-8.399999999999999 7.800000000000001-8.399999999999999 0-4.800000000000001-1.2000000000000002-8.399999999999999-7.199999999999999-2.4000000000000004-9 0-6Z" fill="#ffd2c2" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="2.04" fill="#f5cf78"/></g>
+        <path d="M157 496c-18 16-22 36-13 56" fill="none" stroke="#0a2a25" stroke-width="25" stroke-linecap="round"/><path d="M157 496c-18 16-22 36-13 56" fill="none" stroke="#1d5a4d" stroke-width="16" stroke-linecap="round"/><circle cx="146" cy="564" r="10" fill="#d99f74" stroke="#0a2a25" stroke-width="4"/>
+        <!-- braços que seguram o balão -->
+        <path d="M241 498c17 7 26-3 33-16" fill="none" stroke="#0a2a25" stroke-width="25" stroke-linecap="round"/><path d="M241 498c17 7 26-3 33-16" fill="none" stroke="#1d5a4d" stroke-width="16" stroke-linecap="round"/>
+        <path d="M338 494c-18 9-34 1-44-14" fill="none" stroke="#0a2a25" stroke-width="20" stroke-linecap="round"/><path d="M338 494c-18 9-34 1-44-14" fill="none" stroke="#f7cfb2" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="277" cy="473" r="10" fill="#d99f74" stroke="#0a2a25" stroke-width="4"/><circle cx="291" cy="473" r="9" fill="#f7cfb2" stroke="#0a2a25" stroke-width="4"/>
+        <!-- buquê -->
+        <path d="M391 494c15 15 13 33-3 43" fill="none" stroke="#0a2a25" stroke-width="20" stroke-linecap="round"/><path d="M391 494c15 15 13 33-3 43" fill="none" stroke="#f7cfb2" stroke-width="12" stroke-linecap="round"/>
+        <path d="M368 548l-7 26 14 2 3-26Z" fill="#8fb58f" stroke="#0a2a25" stroke-width="3" stroke-linejoin="round"/><path d="M346 540c-9-3-14 2-15 9 8 3 14 0 17-5ZM398 540c8-5 15-2 17 5-7 5-14 4-19-1Z" fill="#8fb58f" stroke="#0a2a25" stroke-width="2.6"/>
+        <g transform="translate(357 540)"><path d="M0-9C9-13.5 13.5-1.8 7.2 2.6999999999999997 9.9 12.6-0.9 13.5-1.8 7.2-12.6 11.700000000000001-12.6 0-7.2-1.8-12.6-10.799999999999999-3.6-13.5 0-9Z" fill="#ee6a49" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="3.06" fill="#f5cf78"/></g><g transform="translate(385 541)"><path d="M0-9C9-13.5 13.5-1.8 7.2 2.6999999999999997 9.9 12.6-0.9 13.5-1.8 7.2-12.6 11.700000000000001-12.6 0-7.2-1.8-12.6-10.799999999999999-3.6-13.5 0-9Z" fill="#ffb59c" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="3.06" fill="#f5cf78"/></g><g transform="translate(371 527)"><path d="M0-9.5C9.5-14.25 14.25-1.9000000000000001 7.6000000000000005 2.85 10.450000000000001 13.299999999999999-0.9500000000000001 14.25-1.9000000000000001 7.6000000000000005-13.299999999999999 12.35-13.299999999999999 0-7.6000000000000005-1.9000000000000001-13.299999999999999-11.4-3.8000000000000003-14.25 0-9.5Z" fill="#fff" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="3.2300000000000004" fill="#f5cf78"/></g>
+        <!-- rosto do noivo -->
+        <circle cx="157" cy="436" r="8" fill="#d99f74" stroke="#0a2a25" stroke-width="4"/><circle cx="244" cy="436" r="8" fill="#d99f74" stroke="#0a2a25" stroke-width="4"/>
+        <path d="M201 389c29 0 44 19 43 45-1 27-18 44-44 44s-42-17-43-43c-1-27 16-46 44-46Z" fill="#dda57b" stroke="#0a2a25" stroke-width="4.5"/>
+        <path d="M157 430c-6-35 16-54 45-54 31 0 49 20 43 54-4-13-10-20-20-22-19 4-34 3-48 1-10 3-16 10-20 21Z" fill="#33231c" stroke="#0a2a25" stroke-width="4" stroke-linejoin="round"/>
+        <path class="t" d="M176 436c3-7 10-7 13 0M212 436c3-7 10-7 13 0M175 422c5-4 11-4 15-1M211 421c5-3 11-3 15 1M187 450c8 11 20 11 28 0" stroke-width="3.8"/>
+        <path d="M193 466c5 3 11 3 16 0 0 7-3 11-8 11s-8-4-8-11Z" fill="#33231c"/><ellipse cx="173" cy="449" rx="8" ry="5" fill="#ee6a49" opacity=".55"/><ellipse cx="229" cy="449" rx="8" ry="5" fill="#ee6a49" opacity=".55"/>
+        <!-- rosto da noiva -->
+        <path d="M364 392c27 0 42 18 41 43-1 26-17 42-42 42s-40-16-41-41c-1-26 15-44 42-44Z" fill="#fad7bf" stroke="#0a2a25" stroke-width="4.5"/>
+        <path d="M320 440c-3-36 18-58 45-58 28 0 47 22 44 58-7-19-20-32-43-38-13 17-29 28-46 38Z" fill="#7b4b2e" stroke="#0a2a25" stroke-width="4" stroke-linejoin="round"/>
+        <path class="t" d="M339 440c3-7 10-7 13 0M376 440c3-7 10-7 13 0M337 435l-5-3M391 435l5-3M350 453c8 11 20 11 28 0" stroke-width="3.8"/>
+        <ellipse cx="337" cy="453" rx="8" ry="5" fill="#ee6a49" opacity=".5"/><ellipse cx="391" cy="453" rx="8" ry="5" fill="#ee6a49" opacity=".5"/>
+        <g transform="translate(332 391)"><path d="M0-8C8-12 12-1.6 6.4 2.4 8.8 11.2-0.8 12-1.6 6.4-11.2 10.4-11.2 0-6.4-1.6-11.2-9.6-3.2-12 0-8Z" fill="#fff" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="2.72" fill="#f5cf78"/></g><g transform="translate(352 379)"><path d="M0-9C9-13.5 13.5-1.8 7.2 2.6999999999999997 9.9 12.6-0.9 13.5-1.8 7.2-12.6 11.700000000000001-12.6 0-7.2-1.8-12.6-10.799999999999999-3.6-13.5 0-9Z" fill="#ffb59c" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="3.06" fill="#f5cf78"/></g><g transform="translate(375 378)"><path d="M0-9C9-13.5 13.5-1.8 7.2 2.6999999999999997 9.9 12.6-0.9 13.5-1.8 7.2-12.6 11.700000000000001-12.6 0-7.2-1.8-12.6-10.799999999999999-3.6-13.5 0-9Z" fill="#fff" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="3.06" fill="#f5cf78"/></g><g transform="translate(396 389)"><path d="M0-8C8-12 12-1.6 6.4 2.4 8.8 11.2-0.8 12-1.6 6.4-11.2 10.4-11.2 0-6.4-1.6-11.2-9.6-3.2-12 0-8Z" fill="#ffb59c" stroke="#0a2a25" stroke-width="2.6" stroke-linejoin="round"/><circle r="2.72" fill="#f5cf78"/></g>
+      </svg>
+      <div class="trio" id="trio">
+        <div>
+          <div><svg class="mexe" viewBox="0 0 220 230"><!-- despertador -->
+            <path class="t" d="M64 182l-18 26M157 182l17 26M110 38V20M95 17c10-3 20-3 31 0"/>
+            <path d="M46 78C26 50 54 20 88 36ZM134 35c33-15 62 14 41 43Z" fill="#f5cf78" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M113 48c44-1 75 32 74 74-1 43-34 73-75 73-43 0-74-31-73-75 1-41 32-71 74-72Z" fill="#ffe1d3"/><path class="t" d="M110 45c44-1 76 32 75 75-1 43-34 74-76 74-43 0-74-32-73-75 1-41 32-73 74-74Z"/>
+            <path class="t" d="M110 57v8M110 174v8M48 120h8M165 120h8" stroke-width="4"/><path class="t" d="M22 40l-10-8M14 60H3M198 40l10-8M206 60h11" stroke-width="3.6"/>
+            <text id="tH" x="110" y="146" font-size="82">0</text></svg><span>horas</span></div>
+          <div><svg class="mexe" viewBox="0 0 220 230"><!-- bolo -->
+            <path class="t" d="M16 206c60 8 128 8 188-1"/>
+            <path d="M34 110c-1 30-1 62 1 92 50 5 100 5 150 0 2-30 2-62 0-92Z" fill="#fffaf6" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M68 60c-1 17-1 34 0 50 28 3 56 3 84 0 1-17 1-34 0-50Z" fill="#fffaf6" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M34 108h151c1 21-16 27-21 9-3 25-23 25-26 1-4 18-22 18-26 0-3 26-24 24-27-1-4 17-21 18-25 0-5 19-26 14-26-9ZM68 58h84c1 17-13 21-17 6-3 20-20 19-22 1-4 15-18 14-20-1-5 15-26 12-25-6Z" fill="#ffb59c" stroke="#0a2a25" stroke-width="4" stroke-linejoin="round"/>
+            <path transform="translate(110 33) rotate(4) scale(1.7)" d="M0 12C-15 1-15-10-7-12-2-13 0-8 1-5 3-10 7-13 12-10 18-5 10 5 0 12Z" fill="#ee3f3f" stroke="#0a2a25" stroke-width="1.7647058823529411" stroke-linejoin="round"/>
+            <text id="tM" x="110" y="194" font-size="74">0</text></svg><span>minutos</span></div>
+          <div><svg class="mexe" viewBox="0 0 220 230"><!-- aliança -->
+            <path d="M111 68c42-1 73 28 72 69-1 42-32 70-73 70-42 0-73-29-72-71 1-40 32-67 73-68Z" fill="#f5cf78" stroke="#0a2a25" stroke-width="4.5"/>
+            <path d="M111 84c32-1 56 21 55 53-1 32-25 54-56 54-32 0-56-22-55-54 1-31 25-52 56-53Z" fill="#ffe1d3" stroke="#0a2a25" stroke-width="4"/>
+            <path d="M76 36l17-19h36l17 19-35 40Z" fill="#d5f0ea" stroke="#0a2a25" stroke-width="4.5" stroke-linejoin="round"/><path class="t" d="M76 36h70M93 17l5 19 13 40 13-40 5-19M98 36l13-19 13 19" stroke-width="3"/>
+            <path class="t" d="M56 20l-12-9M50 42H34M166 20l12-9M172 42h16" stroke-width="3.6"/>
+            <text id="tS" x="110" y="161" font-size="70">0</text></svg><span>segundos</span></div>
+        </div>
+        <p>até a gente dizer sim!</p>
+      </div>
     </div>
   </div>
 </section>
@@ -483,7 +563,7 @@ $('detalhes').innerHTML = [
     const s = Math.max(0, Math.floor((alvo - Date.now()) / 1000)), d = Math.floor(s / 86400);
     $('tD').textContent = d; $('uD').textContent = d === 1 ? 'dia' : 'dias';
     [['tH', s / 3600 % 24], ['tM', s / 60 % 60], ['tS', s % 60]].forEach(([i, v]) => $(i).textContent = String(Math.floor(v)).padStart(2, '0'));
-    if (!s) { $('faltam').textContent = Date.now() - alvo < 864e5 ? 'É hoje!' : 'Já dissemos sim!'; document.querySelector('.relogio').hidden = true; clearInterval(relogio); }
+    if (!s) { $('faltam').textContent = Date.now() - alvo < 864e5 ? 'É hoje!' : 'Já dissemos sim!'; $('tD').textContent = 'Sim!'; $('uD').textContent = ''; $('trio').hidden = true; clearInterval(relogio); }
   };
   relogio = setInterval(bate, 1000); bate();
 }

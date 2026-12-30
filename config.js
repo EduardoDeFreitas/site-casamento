@@ -17,8 +17,8 @@ window.CASAMENTO = {
   // Chave Pix que aparece quando o convidado escolhe um presente.
   // DICA: o site é público. Prefira uma chave aleatória no lugar do CPF.
   pix: {
-    tipo: "aleatoria",       // "aleatoria", "email", "telefone" ou "cpf"
-    chave: "",
+    tipo: "telefone",        // "aleatoria", "email", "telefone" ou "cpf"
+    chave: "+55 11 95993-7113",
     titular: "",             // nome de quem recebe, como está no banco
     cidade: ""               // cidade do titular, ex.: "São Paulo"
   },
